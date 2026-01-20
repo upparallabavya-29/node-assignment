@@ -1,0 +1,14 @@
+{
+  "todos": [
+    {
+      "id": 1768930138978,
+      "title": "Valid Todo",
+      "status": false
+    },
+    {
+      "id": 1768930211199,
+      "title": "Valid Todo",
+      "status": false
+    }
+  ]
+}
