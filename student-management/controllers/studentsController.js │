@@ -1,0 +1,58 @@
+import { readData, writeData } from "../utils/fileHandler.js";
+
+export const getStudents = (req, res) => {
+  const students = readData();
+  res.status(200).json(students);
+};
+
+export const addStudent = (req, res) => {
+  const { name, course, year } = req.body;
+
+  if (!name || !course || !year) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  const students = readData();
+
+  const newStudent = {
+    id: students.length ? students[students.length - 1].id + 1 : 1,
+    name,
+    course,
+    year
+  };
+
+  students.push(newStudent);
+  writeData(students);
+
+  res.status(201).json({ message: "Student added", student: newStudent });
+};
+
+export const updateStudent = (req, res) => {
+  const id = parseInt(req.params.id);
+  const students = readData();
+  const index = students.findIndex((s) => s.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ message: "Student not found" });
+  }
+
+  students[index] = { ...students[index], ...req.body };
+  writeData(students);
+
+  res.status(200).json({ message: "Student updated", student: students[index] });
+};
+
+export const deleteStudent = (req, res) => {
+  const id = parseInt(req.params.id);
+  const students = readData();
+  const index = students.findIndex((s) => s.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ message: "Student not found" });
+  }
+
+  const deleted = students.splice(index, 1);
+  writeData(students);
+
+  res.status(200).json({ message: "Student deleted", student: deleted[0] });
+};
